@@ -171,13 +171,15 @@ class _RegisterPaymentPageState extends ConsumerState<RegisterPaymentPage> {
       final myAssignment = assignments[0];
       myLocationId = myAssignment.key;
     }
+    final role = ref.watch(userDataProvider).value?.role;
     final isTimeComplete =
         int.tryParse(hourController.text) != null &&
         int.tryParse(hourController.text)! >= 0 &&
         int.tryParse(hourController.text)! <= 23 &&
         int.tryParse(minuteController.text) != null &&
         int.tryParse(minuteController.text)! >= 0 &&
-        int.tryParse(minuteController.text)! <= 59;
+        int.tryParse(minuteController.text)! <= 59 &&
+        role != null;
     late final bool isInfoComplete;
     if (type == "once") {
       isInfoComplete =
@@ -572,12 +574,10 @@ class _RegisterPaymentPageState extends ConsumerState<RegisterPaymentPage> {
                                   ),
                                 );
                               }
-
                               final isCoach =
-                                  ref.watch(userDataProvider).value?.role ==
-                                      UserRole.coach ||
+                                  role == UserRole.coach ||
                                   (widget.editing &&
-                                      ((editPayment?.dialogerShare == 0.5 &&
+                                      ((editPayment?.dialogerShare == 0.6 &&
                                               editPayment
                                                   is RepeatingTwintPayment) ||
                                           (editPayment?.dialogerShare == 0.6 &&
@@ -605,7 +605,7 @@ class _RegisterPaymentPageState extends ConsumerState<RegisterPaymentPage> {
                                 final data = {
                                   ...commonData,
                                   "interval": interval,
-                                  "dialoger_share": isCoach ? 0.5 : 0.45,
+                                  "dialoger_share": isCoach ? 0.6 : 0.5,
                                   "payment_status": "paid",
                                 };
                                 if (widget.editing) {
